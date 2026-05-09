@@ -1,0 +1,615 @@
+/* =========================================================
+   DESIGN SYSTEM
+========================================================= */
+:root {
+  --brand-primary-color: #1c1c1c;
+  --brand-secondary-color: #3d3d3d;
+  --brand-third-color: #f4f4f4;
+  --brand-fourth-color: #e0e0e0;
+  --brand-accent-color: #d4af37; /* Gold accent for art exhibition */
+
+  --bg-main: #f9f9f9;
+  --bg-card: #ffffff;
+
+  --text-primary-color: #111111;
+  --text-secondary-color: #555555;
+  --text-muted-color: #888888;
+  --text-focus-color: #d4af37;
+  --text-highlighted-color: #000000;
+
+  --border-primary-color: #dddddd;
+  --border-secondary-color: #cccccc;
+  --border-muted-color: #eeeeee;
+  --border-focus-color: #d4af37;
+  --border-highlighted-color: #1c1c1c;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --transition: 0.3s ease;
+}
+
+/* =========================================================
+   DARK MODE (OPTIONAL)
+========================================================= */
+[data-theme="dark"] {
+  --bg-main: #121212;
+  --bg-card: #1e1e1e;
+
+  --text-primary-color: #ffffff;
+  --text-secondary-color: #cccccc;
+  --text-muted-color: #999999;
+  --text-focus-color: #d4af37;
+  --text-highlighted-color: #ffffff;
+
+  --border-primary-color: #333333;
+  --border-secondary-color: #444444;
+  --border-muted-color: #222222;
+  --border-focus-color: #d4af37;
+  --border-highlighted-color: #ffffff;
+}
+
+/* =========================================================
+   GLOBAL BASE
+========================================================= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   GLOBAL BUTTON SYSTEM
+========================================================= */
+button { 
+  background-color: var(--brand-primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 10px 20px;
+  font-size: 1rem;
+  transition: var(--transition);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button:hover { 
+  background-color: var(--brand-accent-color);
+}
+
+/* =========================================================
+   LINK BUTTON
+========================================================= */
+.link-button { 
+  background: none;
+  color: var(--brand-primary-color);
+  text-decoration: underline;
+  padding: 0;
+}
+
+.link-button:hover {
+  color: var(--brand-accent-color);
+}
+
+/* =========================================================
+   Button Sizes
+========================================================= */
+.lg-button {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+}
+.sm-button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+.tiny-button {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+.border-button {
+  background-color: transparent;
+  border: 2px solid var(--brand-primary-color);
+  color: var(--brand-primary-color);
+}
+.border-button:hover {
+  background-color: var(--brand-primary-color);
+  color: #ffffff;
+}
+
+/* =========================================================
+  SELECT input used in forms
+========================================================= */
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  color: var(--text-primary-color);
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+}
+
+select:hover {
+  border-color: var(--border-secondary-color);
+}
+
+select:focus {
+  border-color: var(--border-focus-color);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+select:disabled {
+  background-color: var(--bg-main);
+  color: var(--text-muted-color);
+  cursor: not-allowed;
+}
+
+.select-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* =========================================================
+  NAV BUTTON
+========================================================= */
+nav button { 
+  background: transparent;
+  color: var(--text-primary-color);
+  font-size: 1.5rem;
+  padding: 5px;
+}
+
+nav button:hover { 
+  color: var(--brand-accent-color);
+  background: transparent;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-primary-color);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--brand-accent-color);
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+h4 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--text-secondary-color);
+}
+
+/* =========================================================
+   NAVBAR (RESPONSIVE + ROLE READY)
+========================================================= */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav > a {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--brand-primary-color);
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+  align-items: center;
+}
+
+nav a {
+  padding: 10px;
+  font-weight: 500;
+}
+
+nav li {
+  position: relative;
+}
+
+nav .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--bg-card);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: var(--radius-sm);
+  min-width: 150px;
+  flex-direction: column;
+}
+
+nav .dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+nav .dropdown-menu a {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-muted-color);
+}
+nav .dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+/* =========================================================
+   HAMBURGER BUTTON in navbar
+========================================================= */
+.menu-toggle {
+  display: none;
+}
+
+/* =========================================================
+   MOBILE NAVBAR
+========================================================= */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px 0;
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 15px;
+  }
+
+  nav .dropdown:hover .dropdown-menu {
+    display: none; /* Handled via JS typically on mobile, or keep static */
+  }
+
+  nav .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    display: flex;
+    background-color: var(--bg-main);
+  }
+}
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+.page {
+  flex: 1;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   CARD SYSTEM
+========================================================= */
+.card-container {
+  display: flex;              
+  flex-wrap: wrap;            
+  justify-content: center;    
+  gap: 30px;              
+  margin: 36px 0;
+}
+
+.card {
+  display: flex;             
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  width: 300px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  border-color: var(--brand-accent-color);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-muted-color);
+}
+
+.card a {
+  background: none;
+  display: flex;
+  padding: 15px;
+  text-decoration: none;
+  color: var(--brand-primary-color);
+  font-weight: bold;
+  margin-top: auto;
+  border-top: 1px solid var(--border-muted-color);
+  justify-content: center;
+}
+
+.card a:hover {
+  background: var(--brand-primary-color);
+  color: #ffffff;
+}
+
+.card h3 {
+  padding: 15px 15px 0;
+  margin: 0;
+}
+
+.card p {
+  padding: 0 15px 15px;
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   FORM SYSTEM
+========================================================= */
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid var(--border-primary-color);
+}
+
+form div {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-primary-color);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-main);
+  color: var(--text-primary-color);
+  box-sizing: border-box;
+  outline: none;
+  transition: var(--transition);
+}
+
+input:focus {
+  border-color: var(--border-focus-color);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-main);
+  box-sizing: border-box;
+  outline: none;
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+form textarea:focus {
+  border-color: var(--border-focus-color);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+/* =========================================================
+   TABLE SYSTEM
+========================================================= */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  text-align: left;
+}
+
+table thead {
+  background-color: var(--brand-primary-color);
+  color: #ffffff;
+}
+
+table th {
+  padding: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border-muted-color);
+  color: var(--text-secondary-color);
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: var(--bg-card);
+}
+table tbody tr:nth-child(even) {
+  background-color: var(--bg-main);
+}
+
+table tbody tr:hover {
+  background-color: var(--brand-fourth-color);
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-compact th,
+.table-compact td {
+  padding: 8px 10px;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid var(--border-primary-color);
+}
+
+.table-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: var(--text-muted-color);
+  font-style: italic;
+}
+
+.table-row-selected {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border-left: 4px solid var(--brand-accent-color);
+}
+
+/* =========================================================
+   FOOTER SYSTEM
+========================================================= */
+footer {
+  background-color: var(--brand-primary-color);
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  margin-top: auto;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.footer-container > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 250px;
+}
+
+footer a {
+  color: var(--brand-fourth-color);
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: var(--transition);
+}
+
+footer a:hover {
+  color: var(--brand-accent-color);
+  text-decoration: underline;
+}
+
+footer p {
+  color: var(--brand-third-color);
+  font-size: 0.9rem;
+}
+
+footer h1, footer h2 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--brand-accent-color);
+  padding-bottom: 5px;
+  display: inline-block;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: 40px;
+  border: 1px solid var(--border-primary-color);
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  color: var(--brand-primary-color);
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.hero-section button {
+  margin: 0 auto;
+}
+
+/* =========================================================
+   UTILITIES (To Replace Inline CSS)
+========================================================= */
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+.absolute-top-right { position: absolute; top: 15px; right: 15px; z-index: 10; }
+
+/* Table Specific Widths */
+.data-table { min-width: 600px; max-width: 100%; }
+.col-id { min-width: 50px; }
+.col-name { min-width: 250px; }
+.col-artist { min-width: 150px; }
+.col-year { min-width: 100px; }
+.col-status { min-width: 150px; }
